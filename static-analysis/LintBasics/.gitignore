@@ -1,0 +1,43 @@
+# Gradle
+.gradle/
+build/
+.kotlin/
+
+# Local configuration
+local.properties
+
+# Logs and generated Android artifacts
+*.log
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+bin/
+gen/
+generated/
+captures/
+.externalNativeBuild/
+.cxx/
+output-metadata.json
+*.hprof
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+out/
+
+# Services and signing credentials
+google-services.json
+*.jks
+*.keystore
+keystore.properties
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# AI / diagram artifacts
+.agents/
+.claude/
+.zenuml/
