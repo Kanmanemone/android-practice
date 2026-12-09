@@ -24,3 +24,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "LintBasics"
 include(":app")
+include(":lint-rules")
