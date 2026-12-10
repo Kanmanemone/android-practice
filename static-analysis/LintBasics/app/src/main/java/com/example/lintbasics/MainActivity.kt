@@ -15,6 +15,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -22,21 +23,21 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
-import androidx.lifecycle.lifecycleScope
 import com.example.lintbasics.ui.theme.LintBasicsTheme
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 import java.util.Locale
 
 class MainActivity : ComponentActivity() {
     private val viewModel: MainViewModel by viewModels()
-    private var state by mutableStateOf<DemoUiState>(DemoUiState.Loading)
     private val startedAt = SystemClock.elapsedRealtime()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        viewModel.loadMessage()
+
         setContent {
+            val state by viewModel.uiState.collectAsState()
+
             LintBasicsTheme {
                 Scaffold { innerPadding ->
                     Column(
@@ -55,17 +56,6 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
-
-        lifecycleScope.launch {
-            viewModel.loadMessage()
-            // delay()는 UI 상태가 갱신될 때까지 기다리기 위해 필요하다.
-            delay(5000)
-            updateScreen(viewModel.uiState.value)
-        }
-    }
-
-    private fun updateScreen(uiState: DemoUiState) {
-        state = uiState
     }
 }
 
